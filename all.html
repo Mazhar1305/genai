@@ -1,0 +1,766 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GenAI Python Codes</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0b1120;
+      --panel: #111c30;
+      --panel-2: #17243a;
+      --text: #e8eef8;
+      --muted: #9aabc4;
+      --accent: #69a7ff;
+      --border: #263750;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: Inter, Segoe UI, Arial, sans-serif;
+      line-height: 1.5;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 5;
+      background: rgba(11, 17, 32, .94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 5vw;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      font-weight: 800;
+      letter-spacing: .2px;
+    }
+
+    .brand span {
+      color: var(--accent);
+    }
+
+    .layout {
+      width: min(1440px, 92vw);
+      margin: 30px auto 70px;
+      display: grid;
+      grid-template-columns: 220px minmax(0, 1fr);
+      gap: 26px;
+      align-items: start;
+    }
+
+    aside {
+      position: sticky;
+      top: 82px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+    }
+
+    aside h3 {
+      margin: 0 0 12px;
+      font-size: 12px;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 1.2px;
+    }
+
+    .nav-link {
+      display: block;
+      color: var(--text);
+      text-decoration: none;
+      padding: 9px 10px;
+      border-radius: 8px;
+      font-size: 14px;
+      margin: 3px 0;
+    }
+
+    .nav-link:hover {
+      background: var(--panel-2);
+      color: var(--accent);
+    }
+
+    main {
+      min-width: 0;
+    }
+
+    .intro {
+      margin: 0 0 22px;
+      padding: 26px;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      background: linear-gradient(135deg, #142744, #111c30 65%);
+    }
+
+    .intro h1 {
+      margin: 0 0 8px;
+      font-size: clamp(25px, 4vw, 36px);
+    }
+
+    .intro p {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .code-card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      margin: 0 0 22px;
+      scroll-margin-top: 84px;
+    }
+
+    .card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 17px 20px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .file-type {
+      font-size: 10px;
+      letter-spacing: 1.4px;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    h2 {
+      margin: 3px 0 0;
+      font-size: 19px;
+    }
+
+    button {
+      border: 0;
+      border-radius: 8px;
+      padding: 10px 15px;
+      background: var(--accent);
+      color: #071326;
+      font-weight: 750;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    button:hover {
+      filter: brightness(1.1);
+    }
+
+    button.copied {
+      background: #55d6a2;
+    }
+
+    pre {
+      margin: 0;
+      padding: 20px;
+      overflow-x: auto;
+      background: #091321;
+      color: #d9e7fa;
+      font: 13px/1.65 Consolas, "Courier New", monospace;
+      tab-size: 4;
+    }
+
+    code {
+      font: inherit;
+      white-space: pre;
+    }
+
+    .card-foot {
+      padding: 10px 20px;
+      color: var(--muted);
+      font-size: 11px;
+      border-top: 1px solid var(--border);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #55d6a2;
+      color: #071326;
+      font-weight: 750;
+      padding: 11px 18px;
+      border-radius: 9px;
+      opacity: 0;
+      pointer-events: none;
+      transition: .2s ease;
+      z-index: 10;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    @media (max-width: 760px) {
+      .layout {
+        grid-template-columns: 1fr;
+      }
+
+      aside {
+        position: static;
+      }
+
+      .topbar {
+        padding-inline: 4vw;
+      }
+
+      pre {
+        font-size: 12px;
+        padding: 15px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="topbar">
+    <div class="brand">GenAI <span>Code Library</span></div>
+    <div style="color:#9aabc4;font-size:13px">8 Python files</div>
+  </header>
+
+  <div class="layout">
+    <aside>
+      <h3>Files</h3>
+      <a class="nav-link" href="#program2.py">program2.py</a>
+      <a class="nav-link" href="#program3.py">program3.py</a>
+      <a class="nav-link" href="#program4.py">program4.py</a>
+      <a class="nav-link" href="#program5.py">program5.py</a>
+      <a class="nav-link" href="#program6.py">program6.py</a>
+      <a class="nav-link" href="#program7.py">program7.py</a>
+      <a class="nav-link" href="#program8.py">program8.py</a>
+      <a class="nav-link" href="#progran1.py">progran1.py</a>
+    </aside>
+
+    <main>
+      <div class="intro">
+        <h1>GenAI Python Programs</h1>
+        <p>All Python files from your uploaded ZIP. Click <b>Copy code</b> on any file to copy its complete source,
+          including the original comments.</p>
+      </div>
+
+      <section class="code-card" id="program2.py">
+        <div class="card-head">
+          <div>
+            <span class="file-type">PYTHON FILE</span>
+            <h2>program2.py</h2>
+          </div>
+          <button class="copy-btn" type="button" data-copy-target="program2.py">
+            Copy code
+          </button>
+        </div>
+        <pre><code id="code-program2.py">import gensim.downloader as api
+import matplotlib.pyplot as plt
+import numpy as np
+from sklearn.decomposition import PCA
+from sklearn.manifold import TSNE
+
+print(&quot;Loading GloVe Model...&quot;)
+model = api.load(&quot;glove-wiki-gigaword-50&quot;)
+
+words = [
+    &quot;king&quot;, &quot;queen&quot;, &quot;man&quot;, &quot;woman&quot;,
+    &quot;dog&quot;, &quot;cat&quot;, &quot;car&quot;, &quot;bus&quot;,
+    &quot;apple&quot;, &quot;orange&quot;, &quot;teacher&quot;, &quot;student&quot;
+]
+
+# Obtain the vector for each word
+vectors = np.array([model[word] for word in words])
+
+# PCA visualization
+pca = PCA(n_components=2)
+pca_result = pca.fit_transform(vectors)
+
+plt.figure(figsize=(8, 6))
+for i, word in enumerate(words):
+    plt.scatter(pca_result[i, 0], pca_result[i, 1])
+    plt.text(pca_result[i, 0] + 0.02, pca_result[i, 1] + 0.02, word)
+
+plt.title(&quot;Word Embeddings using PCA&quot;)
+plt.xlabel(&quot;Component 1&quot;)
+plt.ylabel(&quot;Component 2&quot;)
+plt.grid(True)
+plt.show()
+
+# t-SNE visualization
+tsne = TSNE(
+    n_components=2,
+    random_state=42,
+    perplexity=5,
+    init=&quot;random&quot;,
+    learning_rate=&quot;auto&quot;
+)
+tsne_result = tsne.fit_transform(vectors)
+
+plt.figure(figsize=(8, 6))
+for i, word in enumerate(words):
+    plt.scatter(tsne_result[i, 0], tsne_result[i, 1])
+    plt.text(tsne_result[i, 0] + 0.2, tsne_result[i, 1] + 0.2, word)
+
+plt.title(&quot;Word Embeddings using t-SNE&quot;)
+plt.xlabel(&quot;Dimension 1&quot;)
+plt.ylabel(&quot;Dimension 2&quot;)
+plt.grid(True)
+plt.show()
+
+
+
+# ye run 
+
+# py -3.13 -m pip install gensim numpy scipy smart-open matplotlib scikit-learn
+# pip install gensim numpy scipy smart-open matplotlib scikit-learn  sada </code></pre>
+        <div class="card-foot">Original code and comments preserved from the ZIP file.</div>
+      </section>
+
+      <section class="code-card" id="program3.py">
+        <div class="card-head">
+          <div>
+            <span class="file-type">PYTHON FILE</span>
+            <h2>program3.py</h2>
+          </div>
+          <button class="copy-btn" type="button" data-copy-target="program3.py">
+            Copy code
+          </button>
+        </div>
+        <pre><code id="code-program3.py">import nltk
+from nltk.tokenize import word_tokenize
+from gensim.models import Word2Vec
+
+# Download tokenizer resources (needed only the first time)
+nltk.download(&quot;punkt&quot;)
+nltk.download(&quot;punkt_tab&quot;)
+
+# Sample domain corpus
+corpus = [
+    &quot;Artificial intelligence is transforming technology&quot;,
+    &quot;Machine learning is a branch of artificial intelligence&quot;,
+    &quot;Deep learning uses neural networks&quot;,
+    &quot;Python is widely used for machine learning&quot;,
+    &quot;Generative AI creates text images and code&quot;,
+    &quot;Artificial intelligence improves healthcare and education&quot;,
+    &quot;Natural language processing is a field of AI&quot;,
+    &quot;AI helps automate business processes&quot;
+]
+
+# Convert sentences into lists of lowercase tokens
+tokenized_corpus = [
+    word_tokenize(sentence.lower()) for sentence in corpus
+]
+
+# Train the Word2Vec model
+model = Word2Vec(
+    sentences=tokenized_corpus,
+    vector_size=100,
+    window=5,
+    min_count=1,
+    workers=4,
+    seed=42
+)
+
+# Save the trained model
+model.save(&quot;word2vec_ai.model&quot;)
+print(&quot;Custom Word2Vec Model Trained Successfully!&quot;)
+
+# Display vocabulary
+print(&quot;\nVocabulary:&quot;)
+print(list(model.wv.index_to_key))
+
+# Find words similar to artificial
+word = &quot;artificial&quot;
+print(f&quot;\nWords similar to &#x27;{word}&#x27;:&quot;)
+similar_words = model.wv.most_similar(word, topn=5)
+for w, score in similar_words:
+    print(f&quot;{w:&lt;15} {score:.4f}&quot;)
+
+
+
+
+    # ager dono hai  
+    # py -3.13 -m pip install nltk gensim numpy scipy smart-open
+
+
+    # ek hai 
+    # pip install nltk gensim numpy scipy smart-open</code></pre>
+        <div class="card-foot">Original code and comments preserved from the ZIP file.</div>
+      </section>
+
+      <section class="code-card" id="program4.py">
+        <div class="card-head">
+          <div>
+            <span class="file-type">PYTHON FILE</span>
+            <h2>program4.py</h2>
+          </div>
+          <button class="copy-btn" type="button" data-copy-target="program4.py">
+            Copy code
+          </button>
+        </div>
+        <pre><code id="code-program4.py">from sentence_transformers import SentenceTransformer
+from sklearn.metrics.pairwise import cosine_similarity
+
+# Load a pre-trained sentence-embedding model
+print(&quot;Loading Sentence Transformer Model...&quot;)
+model = SentenceTransformer(&quot;all-MiniLM-L6-v2&quot;)
+
+# Knowledge base
+documents = [
+    &quot;Artificial Intelligence enables machines to perform human-like tasks.&quot;,
+    &quot;Machine Learning is a subset of Artificial Intelligence.&quot;,
+    &quot;Deep Learning uses neural networks to solve complex problems.&quot;,
+    &quot;Python is widely used for AI and Machine Learning.&quot;,
+    &quot;Generative AI creates text, images, audio and code.&quot;
+]
+
+# User query
+query = &quot;Tell me about Artificial Intelligence.&quot;
+
+# Convert documents and query into embeddings
+doc_embeddings = model.encode(documents)
+query_embedding = model.encode([query])
+
+# Calculate cosine similarity
+scores = cosine_similarity(query_embedding, doc_embeddings)
+
+# Find the index of the most relevant document
+best_index = scores.argmax()
+
+print(&quot;\nOriginal Prompt:&quot;)
+print(query)
+
+print(&quot;\nMost Relevant Context:&quot;)
+print(documents[best_index])
+
+print(&quot;\nImproved Prompt:&quot;)
+print(query + &quot; &quot; + documents[best_index])
+
+
+# dono install hai tho package aisa karna install 
+# py -3.13 -m pip install sentence-transformers scikit-learn torch transformers numpy
+</code></pre>
+        <div class="card-foot">Original code and comments preserved from the ZIP file.</div>
+      </section>
+
+      <section class="code-card" id="program5.py">
+        <div class="card-head">
+          <div>
+            <span class="file-type">PYTHON FILE</span>
+            <h2>program5.py</h2>
+          </div>
+          <button class="copy-btn" type="button" data-copy-target="program5.py">
+            Copy code
+          </button>
+        </div>
+        <pre><code id="code-program5.py">import gensim.downloader as api
+
+print(&quot;Loading Pre-trained GloVe Model...&quot;)
+
+# Load the pre-trained word-vector model
+model = api.load(&quot;glove-wiki-gigaword-50&quot;)
+print(&quot;\nModel Loaded Successfully!&quot;)
+
+# Accept a word from the user
+word = input(&quot;\nEnter a word: &quot;).lower().strip()
+
+# Check whether the word exists in the vocabulary
+if word in model.key_to_index:
+    print(f&quot;\nTop 5 words similar to &#x27;{word}&#x27;:\n&quot;)
+
+    similar_words = model.most_similar(word, topn=5)
+
+    for i, (similar_word, score) in enumerate(
+        similar_words, start=1
+    ):
+        print(
+            f&quot;{i}. {similar_word:&lt;15} &quot;
+            f&quot;Similarity Score: {score:.4f}&quot;
+        )
+else:
+    print(&quot;\nWord not found in the vocabulary!&quot;)
+
+
+
+    # py -3.13 -m pip install gensim numpy scipy smart-open</code></pre>
+        <div class="card-foot">Original code and comments preserved from the ZIP file.</div>
+      </section>
+
+      <section class="code-card" id="program6.py">
+        <div class="card-head">
+          <div>
+            <span class="file-type">PYTHON FILE</span>
+            <h2>program6.py</h2>
+          </div>
+          <button class="copy-btn" type="button" data-copy-target="program6.py">
+            Copy code
+          </button>
+        </div>
+        <pre><code id="code-program6.py">from transformers import pipeline
+
+print(&quot;Loading GPT-2 Model... Please wait.&quot;)
+
+# Create a text-generation pipeline using GPT-2
+generator = pipeline(
+    &quot;text-generation&quot;,
+    model=&quot;gpt2&quot;
+)
+
+# Accept a prompt from the user
+prompt = input(&quot;\nEnter a prompt: &quot;)
+
+# Generate text
+result = generator(
+    prompt,
+    max_length=100,
+    num_return_sequences=1,
+    truncation=True,
+    pad_token_id=generator.tokenizer.eos_token_id
+)
+
+print(&quot;\nGenerated Text:\n&quot;)
+print(result[0][&quot;generated_text&quot;])
+
+# py -3.13 -m pip install transformers torch sentencepiece accelerate</code></pre>
+        <div class="card-foot">Original code and comments preserved from the ZIP file.</div>
+      </section>
+
+      <section class="code-card" id="program7.py">
+        <div class="card-head">
+          <div>
+            <span class="file-type">PYTHON FILE</span>
+            <h2>program7.py</h2>
+          </div>
+          <button class="copy-btn" type="button" data-copy-target="program7.py">
+            Copy code
+          </button>
+        </div>
+        <pre><code id="code-program7.py">from transformers import AutoTokenizer, AutoModelForSeq2SeqLM
+
+print(&quot;Loading Summarization Model... Please wait.&quot;)
+
+# Model name
+model_name = &quot;facebook/bart-large-cnn&quot;
+
+# Load tokenizer and pre-trained BART model
+tokenizer = AutoTokenizer.from_pretrained(model_name)
+model = AutoModelForSeq2SeqLM.from_pretrained(model_name)
+
+# Input text to summarize
+text = &quot;&quot;&quot;
+Artificial Intelligence (AI) is one of the fastest-growing fields in computer science.
+It enables machines to perform tasks that normally require human intelligence such as learning,
+reasoning, problem-solving, language understanding, and decision-making.
+AI has applications in healthcare, education, finance, agriculture, transportation, robotics,
+cybersecurity, and many other industries.
+Machine Learning and Deep Learning are important branches of AI that allow systems to learn
+from data and improve their performance over time.
+Generative AI is a modern branch of AI capable of creating text, images, videos, music,
+and computer programs.
+Popular Generative AI models include ChatGPT, Gemini, Claude, and Llama.
+AI improves efficiency, reduces human effort, supports automation, and enables innovative
+solutions for real-world problems.
+&quot;&quot;&quot;
+
+# Convert text into model tokens
+inputs = tokenizer(
+    text,
+    return_tensors=&quot;pt&quot;,
+    max_length=1024,
+    truncation=True
+)
+
+# Generate summary
+summary_ids = model.generate(
+    **inputs,
+    max_length=70,
+    min_length=30,
+    do_sample=False
+)
+
+# Convert generated tokens into readable text
+summary = tokenizer.decode(
+    summary_ids[0],
+    skip_special_tokens=True
+)
+
+print(&quot;\nOriginal Text:\n&quot;)
+print(text.strip())
+
+print(&quot;\nSummarized Text:\n&quot;)
+print(summary)
+
+
+# py -3.13 -m pip install transformers torch sentencepiece accelerate</code></pre>
+        <div class="card-foot">Original code and comments preserved from the ZIP file.</div>
+      </section>
+
+      <section class="code-card" id="program8.py">
+        <div class="card-head">
+          <div>
+            <span class="file-type">PYTHON FILE</span>
+            <h2>program8.py</h2>
+          </div>
+          <button class="copy-btn" type="button" data-copy-target="program8.py">
+            Copy code
+          </button>
+        </div>
+        <pre><code id="code-program8.py">import wikipedia
+from pydantic import BaseModel
+
+
+# Define a data model for institution information
+class Institution(BaseModel):
+    name: str
+    summary: str
+
+
+# Accept institution name from the user
+institution_name = input(&quot;Enter Institution Name: &quot;).strip()
+
+try:
+    # Retrieve a five-sentence summary from Wikipedia
+    summary = wikipedia.summary(
+        institution_name,
+        sentences=5
+    )
+
+    # Create and validate an Institution object
+    institution = Institution(
+        name=institution_name,
+        summary=summary
+    )
+
+    print(&quot;\n========== Institution Information ==========&quot;)
+    print(&quot;Institution Name :&quot;, institution.name)
+    print(&quot;\nSummary:\n&quot;)
+    print(institution.summary)
+
+except wikipedia.exceptions.DisambiguationError as e:
+    print(&quot;\nMultiple results found.&quot;)
+    print(&quot;Suggestions:&quot;, e.options[:5])
+
+except wikipedia.exceptions.PageError:
+    print(&quot;\nInstitution not found in Wikipedia.&quot;)
+
+except Exception as e:
+    print(&quot;\nError:&quot;, e)
+
+    # py -3.13 -m pip install wikipedia pydantic langchain langchain-community</code></pre>
+        <div class="card-foot">Original code and comments preserved from the ZIP file.</div>
+      </section>
+
+      <section class="code-card" id="progran1.py">
+        <div class="card-head">
+          <div>
+            <span class="file-type">PYTHON FILE</span>
+            <h2>progran1.py</h2>
+          </div>
+          <button class="copy-btn" type="button" data-copy-target="progran1.py">
+            Copy code
+          </button>
+        </div>
+        <pre><code id="code-progran1.py">import gensim.downloader as api
+
+print(&quot;Loading pre-trained GloVe model...&quot;)
+model = api.load(&quot;glove-wiki-gigaword-50&quot;)
+print(&quot;\nModel loaded successfully!&quot;)
+
+# 1. Find 5 words most similar to &#x27;computer&#x27;
+word = &quot;computer&quot;
+print(f&quot;\nTop 5 words similar to &#x27;{word}&#x27;:&quot;)
+similar_words = model.most_similar(word, topn=5)
+for w, score in similar_words:
+    print(f&quot;{w:&lt;15} {score:.4f}&quot;)
+
+# 2. Vector arithmetic: king - man + woman
+print(&quot;\nVector Arithmetic&quot;)
+result = model.most_similar(
+    positive=[&quot;king&quot;, &quot;woman&quot;],
+    negative=[&quot;man&quot;],
+    topn=1
+)
+print(&quot;King - Man + Woman =&quot;, result[0][0])
+
+# 3. Semantic similarity between &#x27;doctor&#x27; and &#x27;hospital&#x27;
+print(&quot;\nSimilarity&quot;)
+similarity = model.similarity(&quot;doctor&quot;, &quot;hospital&quot;)
+print(&quot;Similarity between Doctor and Hospital =&quot;, round(similarity, 4))
+
+
+# ager 13 version ye
+#  pip install gensim numpy scipy smart-open
+
+
+# ager 14 hai tho pehele 13 insatll then this 
+# py -3.13 -m pip install gensim numpy scipy smart-open
+
+
+# to run
+# py -3.13 .\progran1.py  install karre tho 
+
+# python file name  sada run </code></pre>
+        <div class="card-foot">Original code and comments preserved from the ZIP file.</div>
+      </section>
+
+    </main>
+  </div>
+
+  <div class="toast" id="toast">Code copied!</div>
+
+  <script>
+    const toast = document.getElementById("toast");
+    let toastTimer;
+
+    async function copyCode(button) {
+      const filename = button.dataset.copyTarget;
+      const codeElement = document.getElementById("code-" + filename);
+      const code = codeElement.textContent;
+
+      try {
+        await navigator.clipboard.writeText(code);
+      } catch (error) {
+        const textArea = document.createElement("textarea");
+        textArea.value = code;
+        textArea.style.position = "fixed";
+        textArea.style.opacity = "0";
+        document.body.appendChild(textArea);
+        textArea.select();
+        document.execCommand("copy");
+        textArea.remove();
+      }
+
+      const oldText = button.textContent;
+      button.textContent = "Copied!";
+      button.classList.add("copied");
+      toast.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove("show"), 1600);
+      setTimeout(() => {
+        button.textContent = oldText;
+        button.classList.remove("copied");
+      }, 1600);
+    }
+
+    document.querySelectorAll(".copy-btn").forEach(button => {
+      button.addEventListener("click", () => copyCode(button));
+    });
+  </script>
+</body>
+
+</html>
